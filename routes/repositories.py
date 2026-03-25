@@ -2,6 +2,7 @@ from routes.models import Edge, Node, RouteHistory
 
 
 def list_nodes():
+    # Nodes are shown in the order they were added
     return Node.objects.order_by('id')
 
 
@@ -53,6 +54,7 @@ def create_route_history(source, destination, path, total_latency):
 
 
 def list_route_history():
+    # Show latest route searches first
     return RouteHistory.objects.select_related('source', 'destination').order_by('-created_at')
 
 

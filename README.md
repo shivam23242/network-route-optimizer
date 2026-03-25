@@ -1,23 +1,47 @@
 # Network Route Optimizer
 
-This is a small Django REST API for managing a network graph and finding the shortest route between two nodes using Dijkstra's algorithm.
+This project is a simple Django API where you can create nodes and edges, then find the shortest path between two nodes based on latency.
 
-Base URL:
 
-```text
-http://localhost:8000
+## Steps To Setup
+
+1. Clone the repository
+
+```bash
+git clone https://github.com/shivam23242/network-route-optimizer.git
 ```
 
-## Setup
+2. Move into the project folder
 
 ```bash
 cd network-route-optimizer
+```
+
+3. Create and activate a virtual environment
+
+```bash
 python3 -m venv venv
 source venv/bin/activate
-pip install -r requirements.txt
-python manage.py migrate
-python manage.py runserver
 ```
+
+4. Install dependencies
+
+```bash
+pip3 install -r requirements.txt
+```
+
+5. Apply migrations
+
+```bash
+python3 manage.py migrate
+```
+
+6. Start the server
+
+```bash
+python3 manage.py runserver
+```
+
 
 ## Project Flow
 
@@ -27,20 +51,20 @@ Request flow is:
 views -> services -> repositories -> models
 ```
 
-This keeps the views small and pushes logic into simpler reusable functions.
+
 
 ## API List
 
-- `POST /nodes`
-- `GET /nodes`
-- `POST /edges`
-- `GET /edges`
-- `POST /routes/shortest`
-- `GET /routes/history`
-- `DELETE /nodes/{id}` 
-- `DELETE /edges/{id}` 
+- `POST /nodes` - create a new node
+- `GET /nodes` - list all nodes
+- `POST /edges` - create a new edge between two nodes
+- `GET /edges` - list all edges
+- `POST /routes/shortest` - find the shortest route between two nodes
+- `GET /routes/history` - list previous shortest route searches
+- `DELETE /nodes/{id}` - delete a node
+- `DELETE /edges/{id}` - delete an edge
 
-## API Examples
+## Sample API's Examples
 
 ### 1. Create Node
 
@@ -243,14 +267,3 @@ Response:
   "message": "Edge deleted successfully"
 }
 ```
-
-
-
-## Algorithm
-
-Shortest path is calculated using Dijkstra's algorithm in [routes/utils.py](/Users/shivammiglani/Documents/leegality/network-route-optimizer/routes/utils.py).
-
-It uses:
-- a priority queue with `heapq`
-- adjacency data built from saved edges
-- parent tracking to rebuild the final path
